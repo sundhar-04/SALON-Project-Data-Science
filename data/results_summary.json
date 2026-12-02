@@ -1,0 +1,415 @@
+{
+  "data_hygiene": {
+    "cbe_total_rows": 300000,
+    "cbe_outlets": 22,
+    "ctl_total_rows": 135000,
+    "ctl_outlets": 10,
+    "cbe_walkin_rows": 83839,
+    "cbe_walkin_pct": 27.946333333333335,
+    "cbe_raw_service_variants": 32,
+    "cbe_canonical_services": 8,
+    "cbe_unmapped_services": 0,
+    "cbe_booked_rows": 216161,
+    "cbe_logged_noshow_rate_booked": 0.020262674580521,
+    "cbe_disguised_noshows_count": 24948,
+    "cbe_true_noshow_rate_booked": 0.1356766484240913,
+    "cbe_daily_booked_avg": 592.2219178082191
+  },
+  "power_analysis": {
+    "baseline_noshow_rate": 0.1357,
+    "daily_booked_volume": 592.2,
+    "alpha": 0.05,
+    "power": 0.8,
+    "scenarios": [
+      {
+        "mde_pp": -1.0,
+        "target_rate": 12.57,
+        "n_per_arm": 17827,
+        "n_total": 35654,
+        "days_needed": 60.2
+      },
+      {
+        "mde_pp": -1.5,
+        "target_rate": 12.07,
+        "n_per_arm": 7791,
+        "n_total": 15582,
+        "days_needed": 26.3
+      },
+      {
+        "mde_pp": -2.0,
+        "target_rate": 11.57,
+        "n_per_arm": 4306,
+        "n_total": 8612,
+        "days_needed": 14.5
+      },
+      {
+        "mde_pp": -2.5,
+        "target_rate": 11.07,
+        "n_per_arm": 2707,
+        "n_total": 5414,
+        "days_needed": 9.1
+      },
+      {
+        "mde_pp": -3.0,
+        "target_rate": 10.57,
+        "n_per_arm": 1845,
+        "n_total": 3690,
+        "days_needed": 6.2
+      }
+    ]
+  },
+  "srm_check": {
+    "n_control": 24174,
+    "n_treatment": 23826,
+    "control_pct": 50.362,
+    "treatment_pct": 49.638,
+    "chi2_stat": 2.523,
+    "p_value": 0.1122,
+    "srm_detected": false
+  },
+  "balance_check": [
+    {
+      "covariate": "client_tenure_months",
+      "ctrl_mean": 14.0676,
+      "treat_mean": 14.1558,
+      "smd": 0.0062,
+      "p_value": 0.4947
+    },
+    {
+      "covariate": "pre_visits_6m",
+      "ctrl_mean": 3.2065,
+      "treat_mean": 3.2178,
+      "smd": 0.0063,
+      "p_value": 0.4887
+    },
+    {
+      "covariate": "pre_noshow_rate",
+      "ctrl_mean": 0.1322,
+      "treat_mean": 0.1339,
+      "smd": 0.0173,
+      "p_value": 0.0587
+    },
+    {
+      "covariate": "pre_avg_spend_inr",
+      "ctrl_mean": 2027.7845,
+      "treat_mean": 2028.9131,
+      "smd": 0.0006,
+      "p_value": 0.9484
+    },
+    {
+      "covariate": "is_weekend",
+      "ctrl_mean": 0.2867,
+      "treat_mean": 0.2916,
+      "smd": 0.0109,
+      "p_value": 0.2324
+    },
+    {
+      "covariate": "outlet_tier_Flagship Mall",
+      "ctrl_mean": 0.2611,
+      "treat_mean": 0.2669,
+      "smd": 0.0132,
+      "p_value": 0.1475
+    },
+    {
+      "covariate": "outlet_tier_High-Street",
+      "ctrl_mean": 0.3065,
+      "treat_mean": 0.3086,
+      "smd": 0.0046,
+      "p_value": 0.6138
+    },
+    {
+      "covariate": "outlet_tier_Neighborhood",
+      "ctrl_mean": 0.4324,
+      "treat_mean": 0.4245,
+      "smd": -0.0161,
+      "p_value": 0.0783
+    },
+    {
+      "covariate": "booking_channel_App",
+      "ctrl_mean": 0.3497,
+      "treat_mean": 0.3458,
+      "smd": -0.0081,
+      "p_value": 0.3729
+    },
+    {
+      "covariate": "booking_channel_Phone",
+      "ctrl_mean": 0.2995,
+      "treat_mean": 0.2969,
+      "smd": -0.0057,
+      "p_value": 0.5346
+    },
+    {
+      "covariate": "booking_channel_Website",
+      "ctrl_mean": 0.1016,
+      "treat_mean": 0.102,
+      "smd": 0.0012,
+      "p_value": 0.8987
+    },
+    {
+      "covariate": "booking_channel_WhatsApp",
+      "ctrl_mean": 0.2492,
+      "treat_mean": 0.2553,
+      "smd": 0.0141,
+      "p_value": 0.1229
+    }
+  ],
+  "ab_effects": {
+    "Primary: No-Show Rate": {
+      "treat_mean": 0.09015361369932007,
+      "ctrl_mean": 0.11926036237279722,
+      "diff": -0.02910674867347715,
+      "se": 0.002790714078419965,
+      "ci_low": -0.03457654826718028,
+      "ci_high": -0.023636949079774018,
+      "t_stat": -10.429856966915324,
+      "p_value": 1.9301979556284804e-25,
+      "boot_ci_low": -0.03462742374979418,
+      "boot_ci_high": -0.023709955369112422
+    },
+    "Guardrail: Advance Cancellation Rate": {
+      "treat_mean": 0.08545286661630153,
+      "ctrl_mean": 0.07156449077521304,
+      "diff": 0.013888375841088485,
+      "se": 0.0024553700268648156,
+      "ci_low": 0.009075850588433448,
+      "ci_high": 0.018700901093743522,
+      "t_stat": 5.656327025716003,
+      "p_value": 1.5553219384308077e-08,
+      "boot_ci_low": 0.009170891159549914,
+      "boot_ci_high": 0.01869775467573014
+    },
+    "Guardrail: Revenue per Booked Appt (INR)": {
+      "treat_mean": 1951.723117602619,
+      "ctrl_mean": 1900.2921734094482,
+      "diff": 51.43094419317072,
+      "se": 18.83128971404157,
+      "ci_low": 14.521616353649236,
+      "ci_high": 88.3402720326922,
+      "t_stat": 2.731142952721989,
+      "p_value": 0.006313813937071052,
+      "boot_ci_low": 15.365779274189766,
+      "boot_ci_high": 86.18379082821365
+    },
+    "Guardrail: Revenue per Completed Visit (INR)": {
+      "treat_mean": 2367.4653803075043,
+      "ctrl_mean": 2348.4312151730483,
+      "diff": 19.03416513445609,
+      "se": 20.68176439419546,
+      "ci_low": -21.502093078167015,
+      "ci_high": 59.57042334707919,
+      "t_stat": 0.9203356527839671,
+      "p_value": 0.3574030473900436,
+      "boot_ci_low": -20.65206374884641,
+      "boot_ci_high": 60.742638336194375
+    },
+    "Guardrail: 60-Day Client Retention": {
+      "treat_mean": 0.41148325358851673,
+      "ctrl_mean": 0.4041945892280963,
+      "diff": 0.007288664360420416,
+      "se": 0.004486281714956122,
+      "ci_low": -0.0015044478008935831,
+      "ci_high": 0.016081776521734415,
+      "t_stat": 1.6246559675737402,
+      "p_value": 0.10424245248223216,
+      "boot_ci_low": -0.0014634745801326093,
+      "boot_ci_high": 0.016282240210251053
+    }
+  },
+  "cuped": {
+    "theta": 0.6995,
+    "raw_diff": -0.02910674867347715,
+    "raw_se": 0.002790714078419965,
+    "raw_ci": [
+      -0.03457654826718028,
+      -0.023636949079774018
+    ],
+    "cuped_diff": -0.030305943682865114,
+    "cuped_se": 0.002717405783588345,
+    "cuped_ci": [
+      -0.03563205901869827,
+      -0.024979828347031958
+    ],
+    "cuped_variance_reduction_pct": 5.18,
+    "cuped_days_saved_on_28d": 1.5,
+    "ols_adj_diff": -0.030133949496344552,
+    "ols_adj_se": 0.002709942162588168,
+    "ols_adj_ci": [
+      -0.03544533853520395,
+      -0.024822560457485154
+    ],
+    "ols_variance_reduction_pct": 5.7
+  },
+  "ab_segments": [
+    {
+      "dimension": "outlet_tier",
+      "segment": "Flagship Mall",
+      "n": 12672,
+      "ctrl_rate_pct": 11.53,
+      "treat_rate_pct": 8.02,
+      "diff_pp": -3.51,
+      "ci_low_pp": -4.55,
+      "ci_high_pp": -2.48,
+      "p_value": 0.0
+    },
+    {
+      "dimension": "outlet_tier",
+      "segment": "High-Street",
+      "n": 14762,
+      "ctrl_rate_pct": 10.85,
+      "treat_rate_pct": 8.32,
+      "diff_pp": -2.53,
+      "ci_low_pp": -3.48,
+      "ci_high_pp": -1.58,
+      "p_value": 0.0
+    },
+    {
+      "dimension": "outlet_tier",
+      "segment": "Neighborhood",
+      "n": 20566,
+      "ctrl_rate_pct": 12.92,
+      "treat_rate_pct": 10.15,
+      "diff_pp": -2.78,
+      "ci_low_pp": -3.65,
+      "ci_high_pp": -1.91,
+      "p_value": 0.0
+    },
+    {
+      "dimension": "booking_channel",
+      "segment": "App",
+      "n": 16694,
+      "ctrl_rate_pct": 11.25,
+      "treat_rate_pct": 7.72,
+      "diff_pp": -3.53,
+      "ci_low_pp": -4.42,
+      "ci_high_pp": -2.64,
+      "p_value": 0.0
+    },
+    {
+      "dimension": "booking_channel",
+      "segment": "Phone",
+      "n": 14312,
+      "ctrl_rate_pct": 14.42,
+      "treat_rate_pct": 12.29,
+      "diff_pp": -2.14,
+      "ci_low_pp": -3.25,
+      "ci_high_pp": -1.02,
+      "p_value": 0.0002
+    },
+    {
+      "dimension": "booking_channel",
+      "segment": "Website",
+      "n": 4887,
+      "ctrl_rate_pct": 10.26,
+      "treat_rate_pct": 8.15,
+      "diff_pp": -2.11,
+      "ci_low_pp": -3.73,
+      "ci_high_pp": -0.49,
+      "p_value": 0.0108
+    },
+    {
+      "dimension": "booking_channel",
+      "segment": "WhatsApp",
+      "n": 12107,
+      "ctrl_rate_pct": 10.56,
+      "treat_rate_pct": 7.32,
+      "diff_pp": -3.24,
+      "ci_low_pp": -4.26,
+      "ci_high_pp": -2.23,
+      "p_value": 0.0
+    },
+    {
+      "dimension": "service_category",
+      "segment": "Bridal",
+      "n": 1463,
+      "ctrl_rate_pct": 12.48,
+      "treat_rate_pct": 10.45,
+      "diff_pp": -2.04,
+      "ci_low_pp": -5.3,
+      "ci_high_pp": 1.23,
+      "p_value": 0.2213
+    },
+    {
+      "dimension": "service_category",
+      "segment": "Hair",
+      "n": 28471,
+      "ctrl_rate_pct": 12.22,
+      "treat_rate_pct": 8.91,
+      "diff_pp": -3.31,
+      "ci_low_pp": -4.02,
+      "ci_high_pp": -2.6,
+      "p_value": 0.0
+    },
+    {
+      "dimension": "service_category",
+      "segment": "Skin",
+      "n": 6029,
+      "ctrl_rate_pct": 12.34,
+      "treat_rate_pct": 8.81,
+      "diff_pp": -3.53,
+      "ci_low_pp": -5.08,
+      "ci_high_pp": -1.98,
+      "p_value": 0.0
+    },
+    {
+      "dimension": "service_category",
+      "segment": "Spa",
+      "n": 12037,
+      "ctrl_rate_pct": 10.94,
+      "treat_rate_pct": 9.19,
+      "diff_pp": -1.75,
+      "ci_low_pp": -2.82,
+      "ci_high_pp": -0.67,
+      "p_value": 0.0014
+    }
+  ],
+  "did_analysis": {
+    "naive_cbe_pre_mean": 2312.87,
+    "naive_cbe_post_mean": 2688.24,
+    "naive_cbe_diff_inr": 375.37,
+    "naive_cbe_pct": 16.23,
+    "ctl_pre_mean": 2298.16,
+    "ctl_post_mean": 2540.54,
+    "ctl_diff_inr": 242.38,
+    "ctl_pct": 10.55,
+    "did_rev_est_inr": 122.51,
+    "did_rev_ci": [
+      78.8,
+      166.21
+    ],
+    "did_rev_p": 0.0,
+    "did_rev_pct_of_pre": 5.3,
+    "did_attach_est_pp": 2.7,
+    "did_attach_ci_pp": [
+      1.77,
+      3.62
+    ],
+    "did_attach_p": 0.0,
+    "pre_trends_joint_f_stat": 1.6321,
+    "pre_trends_joint_p": 0.1494,
+    "placebo_did_est_inr": -13.75,
+    "placebo_did_p": 0.3605
+  },
+  "did_segments": [
+    {
+      "outlet_tier": "Flagship Mall",
+      "did_rev_inr": 238.49,
+      "ci_low": 164.91,
+      "ci_high": 312.08,
+      "p_value": 0.0
+    },
+    {
+      "outlet_tier": "High-Street",
+      "did_rev_inr": 140.82,
+      "ci_low": 96.62,
+      "ci_high": 185.02,
+      "p_value": 0.0
+    },
+    {
+      "outlet_tier": "Neighborhood",
+      "did_rev_inr": 90.61,
+      "ci_low": 43.48,
+      "ci_high": 137.75,
+      "p_value": 0.0002
+    }
+  ]
+}
